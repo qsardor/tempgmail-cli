@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - run: python3 -c "import tempgmail; assert tempgmail.extract_otp('Your code is 482910') == '482910'; assert tempgmail.extract_links('<a href=\"https://example.com/verify\">go</a>') == ['https://example.com/verify']"
